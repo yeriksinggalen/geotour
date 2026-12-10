@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand: #D66A22;
+    --color-brand-dark: #9A4512;
+    --color-brand-soft: #FFF4E9;
+    --color-ink: #26364A;
+}
+
+@layer base {
+    html {
+        color: #26364A;
+        background-color: #F8FAFC;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+        outline: 2px solid #D66A22;
+        outline-offset: 2px;
+    }
+
+    input:user-invalid,
+    select:user-invalid,
+    textarea:user-invalid {
+        border-color: #DC2626;
+    }
+}
+
+/* Native modal dialog scroll containment per Modern Web Guidance */
+dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+/* Responsive accessible table container */
+.table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: min(560px, 75dvh);
+    container-type: inline-size;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.75rem;
+    background-color: #FFFFFF;
+}
+
+.table-wrapper table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-wrapper thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: #F8FAFC;
+    border-bottom: 1px solid #CBD5E1;
+}
+
+/* Sidebar + Mobile Drawer Navigation */
+.app-sidebar[popover] {
+    position: fixed;
+    inset: 0 auto 0 0;
+    margin: 0;
+    inline-size: min(17.5rem, 84dvw);
+    block-size: 100dvh;
+    border: 0;
+    border-inline-end: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+}
+
+.app-sidebar[popover]::backdrop {
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+@media (min-width: 1024px) {
+    .app-sidebar {
+        position: sticky;
+        inset-block-start: 0;
+        block-size: 100dvh;
+        inline-size: 16.5rem;
+        flex-shrink: 0;
+    }
+}
+
+/* Current page sidebar link indicator (non-color accent + contrast) */
+.sidebar-link[aria-current="page"] {
+    background-color: #FFF4E9;
+    color: #9A4512;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 #D66A22;
+}
+
+/* Anchored notification popover with absolute fallback */
+#notif-bell-btn {
+    anchor-name: --notif-btn;
+}
+
+#notifications-popover {
+    position: fixed;
+    margin: 0;
+    inset: auto;
+    inset-block-start: 4.25rem;
+    inset-inline-end: 1rem;
+    inset-block-start: anchor(--notif-btn bottom);
+    inset-inline-end: anchor(--notif-btn right);
+    margin-block-start: 0.5rem;
+    inline-size: min(23rem, calc(100dvw - 1.5rem));
+    max-block-size: min(32rem, calc(100dvh - 5.5rem));
+    overflow-y: auto;
+}
+
+/* Leaflet map container stacking fix */
+#webgis-map {
+    min-height: 540px;
+    height: 70dvh;
+    z-index: 1;
+}
+
+#feature-picker-map {
+    min-height: 240px;
+    height: 240px;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    aside, header, footer, .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #FFFFFF !important;
+    }
+
+    .table-wrapper {
+        max-block-size: none !important;
+        overflow: visible !important;
+        border: 1px solid #CBD5E1;
+    }
+}
